@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizza Pizza — حجز المناسبات وأعياد الميلاد</title>
+
+  <!-- تحميل خطوط القاهرة وإنتر -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            inter: ['Inter', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            nightCanvas: '#120C0E',
+            nightPanel: '#1D1316',
+            nightCard: '#26191D',
+            nightInput: '#160E11',
+            nightBorder: '#3B262C',
+            brandCrimson: '#A61C2E',
+            brandCrimsonDeep: '#5C0D18',
+            brandGold: '#D4A437',
+            brandGoldBright: '#ECC158',
+            textPrimary: '#FBF6F0',
+            textSecondary: '#C8B8B2',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* أنماط داكنة احترافية متناسقة مع هوية Pizza Pizza */
+    body {
+      background-color: #120C0E;
+      color: #FBF6F0;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-dark-banner {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(212, 164, 55, 0.22) 0%, transparent 36%),
+        radial-gradient(circle at 85% 75%, rgba(166, 28, 46, 0.34) 0%, transparent 42%),
+        linear-gradient(135deg, #2A0B10 0%, #190F12 55%, #120C0E 100%);
+    }
+
+    .option-card {
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .option-card.is-active {
+      background-color: rgba(212, 164, 55, 0.14);
+      border-color: #D4A437;
+      box-shadow: 0 0 0 2px rgba(212, 164, 55, 0.25);
+    }
+
+    .payment-item.is-active {
+      background-color: rgba(212, 164, 55, 0.14);
+      border-color: #D4A437;
+    }
+
+    /* تحسين مظهر حقول التاريخ والاختيار في الوضع الداكن */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.3) saturate(2) hue-rotate(340deg);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-stone-950">
+
+  <!-- الهيدر العلوي مع شعار Pizza Pizza -->
+  <header id="top" class="bg-[#190F12]/95 backdrop-blur border-b border-[#3B262C] sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <!-- شعار مطعم Pizza Pizza واسمه -->
+      <a href="#top" class="flex flex-col items-center sm:items-start gap-1 group">
+        <div class="w-14 h-14 rounded-full bg-white border-2 border-[#D4A437] shadow-md overflow-hidden flex items-center justify-center p-0.5 transition-transform group-hover:scale-105">
+          <svg viewBox="0 0 160 160" class="w-full h-full" role="img" aria-label="شعار مطعم Pizza Pizza">
+            <circle cx="80" cy="80" r="76" fill="#FFFFFF" stroke="#D91E2A" stroke-width="5" />
+            <circle cx="80" cy="80" r="69" fill="none" stroke="#F4B41A" stroke-width="2" stroke-dasharray="14 8" />
+
+            <!-- طاهي يسار باللون الأحمر -->
+            <g transform="translate(36, 16)">
+              <path d="M12 24 C4 24, 2 12, 12 10 C14 2, 34 2, 36 10 C46 12, 44 24, 36 24 Z" fill="#D91E2A" />
+              <rect x="14" y="23" width="20" height="5" rx="2" fill="#D91E2A" />
+              <circle cx="24" cy="36" r="11" fill="#FFFFFF" stroke="#D91E2A" stroke-width="2.5" />
+              <circle cx="20.5" cy="34.5" r="1.3" fill="#D91E2A" />
+              <circle cx="27.5" cy="34.5" r="1.3" fill="#D91E2A" />
+              <path d="M18 39.5 Q24 37 30 39.5 Q28 43 24 43 Q20 43 18 39.5 Z" fill="#D91E2A" />
+            </g>
+
+            <!-- طاهي يمين باللون الأصفر -->
+            <g transform="translate(86, 16)">
+              <path d="M12 24 C4 24, 2 12, 12 10 C14 2, 34 2, 36 10 C46 12, 44 24, 36 24 Z" fill="#F4B41A" />
+              <rect x="14" y="23" width="20" height="5" rx="2" fill="#F4B41A" />
+              <circle cx="24" cy="36" r="11" fill="#FFFFFF" stroke="#F4B41A" stroke-width="2.5" />
+              <circle cx="20.5" cy="34.5" r="1.3" fill="#F4B41A" />
+              <circle cx="27.5" cy="34.5" r="1.3" fill="#F4B41A" />
+              <path d="M18 39.5 Q24 37 30 39.5 Q28 43 24 43 Q20 43 18 39.5 Z" fill="#F4B41A" />
+            </g>
+
+            <!-- نقاط تزيين -->
+            <circle cx="28" cy="78" r="4" fill="#F4B41A" />
+            <circle cx="132" cy="78" r="4" fill="#D91E2A" />
+            <circle cx="38" cy="122" r="3.5" fill="#D91E2A" />
+            <circle cx="122" cy="122" r="3.5" fill="#F4B41A" />
+
+            <!-- اسم العلامة -->
+            <text x="80" y="88" text-anchor="middle" fill="#D91E2A" font-family="Inter, Cairo, sans-serif" font-style="italic" font-weight="800" font-size="25">Pizza</text>
+            <text x="80" y="114" text-anchor="middle" fill="#F4B41A" font-family="Inter, Cairo, sans-serif" font-style="italic" font-weight="800" font-size="25">Pizza</text>
+          </svg>
+        </div>
+        <div class="text-center sm:text-right">
+          <div class="text-base sm:text-lg font-extrabold text-[#ECC158] leading-tight" dir="ltr">Pizza Pizza</div>
+          <div class="text-[11px] font-semibold text-[#C8B8B2]">حجز مناسبات وأعياد ميلاد</div>
+        </div>
+      </a>
+
+      <!-- روابط التنقل -->
+      <nav aria-label="التنقل الرئيسي" class="flex flex-wrap items-center gap-2 sm:gap-5 text-xs sm:text-sm font-bold text-[#E6D7D0]">
+        <a href="#top" class="hover:text-[#ECC158] transition-colors px-2 py-1 rounded-lg">الرئيسية</a>
+        <a href="#step-3" class="hover:text-[#ECC158] transition-colors px-2 py-1 rounded-lg">الباقات</a>
+        <a href="#step-4" class="hover:text-[#ECC158] transition-colors px-2 py-1 rounded-lg">الجلسات</a>
+        <a href="#booking-form" class="bg-[#D4A437] hover:bg-[#ECC158] text-[#1A0E11] px-4 py-2 rounded-xl font-extrabold shadow transition">
+          احجز الآن
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- بانر العنوان الرئيسي -->
+  <section class="hero-dark-banner border-b border-[#3B262C] py-9 sm:py-11 px-4">
+    <div class="max-w-4xl mx-auto text-center space-y-2">
+      <span class="inline-block text-[11px] sm:text-xs font-bold bg-[#A61C2E]/35 border border-[#D4A437]/40 text-[#ECC158] px-3.5 py-1 rounded-full">
+        Pizza Pizza • تنظيم الحفلات والمناسبات الخاصة
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        احجز حفلتك ومناسبتك في Pizza Pizza بكل سهولة
+      </h1>
+      <p class="text-xs sm:text-base text-[#D6C6C0] max-w-2xl mx-auto">
+        اختر الموعد، نوع المناسبة، عدد المدعوين، الجلسة، لونين للنفاخات، وطريقة الدفع ثم أرسل الحجز مباشرة إلى واتساب المطعم.
+      </p>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي: الأقسام المتسلسلة (1 إلى 6) + الملخص الفوري -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- العمود الأيمن: نموذج الحجز المتسلسل (1 -> 6) -->
+      <div class="lg:col-span-8 bg-[#1D1316] rounded-2xl border border-[#3B262C] shadow-xl overflow-hidden">
+        <div class="bg-[#28181D] border-b border-[#3B262C] px-5 sm:px-7 py-3.5 flex items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">
+            نموذج حجز المناسبات — Pizza Pizza
+          </h2>
+          <span class="text-xs font-bold text-[#ECC158]">ترتيب متسلسل (1 ← 6)</span>
+        </div>
+
+        <form id="booking-form" class="p-5 sm:p-7 space-y-8" novalidate>
+
+          <!-- 1. معلومات الحجز الأساسية -->
+          <section id="step-1" aria-labelledby="heading-1" class="space-y-4">
+            <div class="flex items-center gap-2.5 border-b border-[#3B262C] pb-2.5">
+              <span class="w-7 h-7 rounded-full bg-[#D4A437] text-[#170D10] text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+              <h3 id="heading-1" class="text-sm sm:text-base font-extrabold text-white">
+                معلومات الحجز الأساسية
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- الاسم الكامل -->
+              <div>
+                <label for="fullName" class="block text-xs sm:text-sm font-bold text-[#E6D7D0] mb-1.5">
+                  الاسم الكامل
+                </label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  value="أحمد محمد"
+                  placeholder="أدخل الاسم الكامل"
+                  required
+                  class="w-full rounded-xl border border-[#3B262C] bg-[#160E11] px-3.5 py-2.5 text-sm font-semibold text-white placeholder-[#8F7D77] focus:outline-none focus:border-[#D4A437] focus:ring-2 focus:ring-[#D4A437]/25 transition"
+                />
+              </div>
+
+              <!-- رقم الهاتف -->
+              <div>
+                <label for="phoneNumber" class="block text-xs sm:text-sm font-bold text-[#E6D7D0] mb-1.5">
+                  رقم الهاتف
+                </label>
+                <input
+                  type="tel"
+                  id="phoneNumber"
+                  name="phoneNumber"
+                  dir="ltr"
+                  value="07700000000"
+                  placeholder="077XXXXXXXX"
+                  required
+                  class="w-full rounded-xl border border-[#3B262C] bg-[#160E11] px-3.5 py-2.5 text-sm font-semibold text-white text-left placeholder-[#8F7D77] focus:outline-none focus:border-[#D4A437] focus:ring-2 focus:ring-[#D4A437]/25 transition"
+                />
+              </div>
+
+              <!-- وقت البدء (من 02:00 مساءً إلى 10:00 مساءً ساعة بساعة) -->
+              <div>
+                <label for="startTime" class="block text-xs sm:text-sm font-bold text-[#E6D7D0] mb-1.5">
+                  وقت البدء (من 02:00 مساءً إلى 10:00 مساءً)
+                </label>
+                <select
+                  id="startTime"
+                  name="startTime"
+                  class="w-full rounded-xl border border-[#3B262C] bg-[#160E11] px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-[#D4A437] focus:ring-2 focus:ring-[#D4A437]/25 transition"
+                >
+                  <option value="02:00 مساءً">02:00 مساءً</option>
+                  <option value="03:00 مساءً">03:00 مساءً</option>
+                  <option value="04:00 مساءً">04:00 مساءً</option>
+                  <option value="05:00 مساءً">05:00 مساءً</option>
+                  <option value="06:00 مساءً" selected>06:00 مساءً</option>
+                  <option value="07:00 مساءً">07:00 مساءً</option>
+                  <option value="08:00 مساءً">08:00 مساءً</option>
+                  <option value="09:00 مساءً">09:00 مساءً</option>
+                  <option value="10:00 مساءً">10:00 مساءً</option>
+                </select>
+              </div>
+
+              <!-- التاريخ -->
+              <div>
+                <label for="eventDate" class="block text-xs sm:text-sm font-bold text-[#E6D7D0] mb-1.5">
+                  التاريخ
+                </label>
+                <input
+                  type="date"
+                  id="eventDate"
+                  name="eventDate"
+                  value="2026-12-25"
+                  required
+                  class="w-full rounded-xl border border-[#3B262C] bg-[#160E11] px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#D4A437] focus:ring-2 focus:ring-[#D4A437]/25 transition"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. نوع المناسبة -->
+          <section id="step-2" aria-labelledby="heading-2" class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B262C] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-[#D4A437] text-[#170D10] text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                <h3 id="heading-2" class="text-sm sm:text-base font-extrabold text-white">
+                  نوع المناسبة
+                </h3>
+              </div>
+              <span id="occasion-label-badge" class="text-xs font-bold text-[#ECC158] bg-[#26191D] border border-[#3B262C] px-3 py-0.5 rounded-full">
+                عيد ميلاد 🎂
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="نوع المناسبة">
+              <button
+                type="button"
+                data-occasion="عيد ميلاد"
+                data-icon="🎂"
+                class="option-card occasion-btn is-active flex flex-col items-center justify-center p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="text-xl mb-1" aria-hidden="true">🎂</span>
+                <span>عيد ميلاد</span>
+              </button>
+
+              <button
+                type="button"
+                data-occasion="عيد زواج"
+                data-icon="💍"
+                class="option-card occasion-btn flex flex-col items-center justify-center p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="text-xl mb-1" aria-hidden="true">💍</span>
+                <span>عيد زواج</span>
+              </button>
+
+              <button
+                type="button"
+                data-occasion="كشف جنس جنين"
+                data-icon="👶"
+                class="option-card occasion-btn flex flex-col items-center justify-center p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="text-xl mb-1" aria-hidden="true">👶</span>
+                <span>كشف جنس جنين</span>
+              </button>
+
+              <button
+                type="button"
+                data-occasion="حفلة نجاح"
+                data-icon="🎓"
+                class="option-card occasion-btn flex flex-col items-center justify-center p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="text-xl mb-1" aria-hidden="true">🎓</span>
+                <span>حفلة نجاح</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 3. عدد المدعوين / الأشخاص (٥ أشخاص -> ١٠ أشخاص (موصى به) -> ١٥ شخصاً -> ٢٠ شخصاً) -->
+          <section id="step-3" aria-labelledby="heading-3" class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B262C] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-[#D4A437] text-[#170D10] text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                <h3 id="heading-3" class="text-sm sm:text-base font-extrabold text-white">
+                  عدد المدعوين / الأشخاص
+                </h3>
+              </div>
+              <span class="text-xs font-bold text-[#ECC158]">١٠ أشخاص موصى به</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="عدد المدعوين">
+              <button
+                type="button"
+                data-guests="5"
+                data-label="٥ أشخاص"
+                data-price="35000"
+                data-deposit="10000"
+                class="option-card guest-btn rounded-xl border border-[#3B262C] bg-[#26191D] px-3 py-3 text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="block">٥ أشخاص</span>
+                <span class="block text-[11px] font-semibold text-[#C8B8B2] mt-0.5">٣٥,٠٠٠ د.ع</span>
+              </button>
+
+              <button
+                type="button"
+                data-guests="10"
+                data-label="١٠ أشخاص (موصى به)"
+                data-price="60000"
+                data-deposit="15000"
+                class="option-card guest-btn is-active rounded-xl border border-[#3B262C] bg-[#26191D] px-3 py-3 text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="inline-block bg-[#A61C2E] text-[#ECC158] text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-1">
+                  موصى به ★
+                </span>
+                <span class="block">١٠ أشخاص</span>
+                <span class="block text-[11px] font-bold text-[#ECC158] mt-0.5">٦٠,٠٠٠ د.ع</span>
+              </button>
+
+              <button
+                type="button"
+                data-guests="15"
+                data-label="١٥ شخصاً"
+                data-price="85000"
+                data-deposit="20000"
+                class="option-card guest-btn rounded-xl border border-[#3B262C] bg-[#26191D] px-3 py-3 text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="block">١٥ شخصاً</span>
+                <span class="block text-[11px] font-semibold text-[#C8B8B2] mt-0.5">٨٥,٠٠٠ د.ع</span>
+              </button>
+
+              <button
+                type="button"
+                data-guests="20"
+                data-label="٢٠ شخصاً"
+                data-price="100000"
+                data-deposit="25000"
+                class="option-card guest-btn rounded-xl border border-[#3B262C] bg-[#26191D] px-3 py-3 text-center font-bold text-xs sm:text-sm text-white hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="block">٢٠ شخصاً</span>
+                <span class="block text-[11px] font-semibold text-[#C8B8B2] mt-0.5">١٠٠,٠٠٠ د.ع</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. مكان إقامة الحفل والجلسات (غرفة VIP أو الحديقة الخارجية برسوم 5,000 د.ع) -->
+          <section id="step-4" aria-labelledby="heading-4" class="space-y-3.5">
+            <div class="flex items-center gap-2.5 border-b border-[#3B262C] pb-2.5">
+              <span class="w-7 h-7 rounded-full bg-[#D4A437] text-[#170D10] text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+              <h3 id="heading-4" class="text-sm sm:text-base font-extrabold text-white">
+                مكان إقامة الحفل والجلسات
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="مكان إقامة الحفل">
+              <button
+                type="button"
+                data-venue="غرفة VIP"
+                data-venue-extra="0"
+                class="option-card venue-btn is-active flex items-center gap-3.5 p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] text-right hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="w-11 h-11 rounded-xl bg-[#D4A437]/15 text-[#ECC158] flex items-center justify-center shrink-0 text-lg">
+                  👑
+                </span>
+                <div>
+                  <span class="block text-xs sm:text-sm font-extrabold text-white">غرفة VIP</span>
+                  <span class="block text-[11px] text-[#C8B8B2] mt-0.5">جلسة خاصة وهادئة داخل المطعم (مشمولة)</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-venue="الحديقة الخارجية"
+                data-venue-extra="5000"
+                class="option-card venue-btn flex items-center gap-3.5 p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] text-right hover:border-[#D4A437] cursor-pointer"
+              >
+                <span class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0 text-lg">
+                  🌿
+                </span>
+                <div>
+                  <span class="block text-xs sm:text-sm font-extrabold text-white">الحديقة الخارجية</span>
+                  <span class="block text-[11px] text-[#ECC158] mt-0.5">+5,000 د.ع رسوم جلسة الحديقة الخارجية</span>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- 5. ألوان النفاخات والديكور (اختيار لونين) -->
+          <section id="step-5" aria-labelledby="heading-5" class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B262C] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-[#D4A437] text-[#170D10] text-xs font-extrabold flex items-center justify-center shrink-0">5</span>
+                <h3 id="heading-5" class="text-sm sm:text-base font-extrabold text-white">
+                  ألوان النفاخات (اختر لونين)
+                </h3>
+              </div>
+              <span id="colors-badge" class="text-xs font-bold text-[#ECC158] bg-[#26191D] border border-[#3B262C] px-3 py-1 rounded-full">
+                اللونان: ذهبي + أبيض لؤلؤي
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+              <button type="button" data-color="أسود ملكي" class="option-card color-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#3B262C] bg-[#26191D] hover:border-[#D4A437] cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#141212] border border-stone-500 mb-1.5"></span>
+                <span class="text-xs font-bold text-white">أسود ملكي</span>
+                <span class="color-mark hidden mt-1 text-[10px] font-extrabold text-[#ECC158]">✓ مختار</span>
+              </button>
+
+              <button type="button" data-color="وردي" class="option-card color-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#3B262C] bg-[#26191D] hover:border-[#D4A437] cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#F48FB1] border border-pink-200 mb-1.5"></span>
+                <span class="text-xs font-bold text-white">وردي</span>
+                <span class="color-mark hidden mt-1 text-[10px] font-extrabold text-[#ECC158]">✓ مختار</span>
+              </button>
+
+              <button type="button" data-color="أزرق" class="option-card color-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#3B262C] bg-[#26191D] hover:border-[#D4A437] cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#2575E6] border border-blue-200 mb-1.5"></span>
+                <span class="text-xs font-bold text-white">أزرق</span>
+                <span class="color-mark hidden mt-1 text-[10px] font-extrabold text-[#ECC158]">✓ مختار</span>
+              </button>
+
+              <button type="button" data-color="أحمر" class="option-card color-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#3B262C] bg-[#26191D] hover:border-[#D4A437] cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#D92638] border border-red-200 mb-1.5"></span>
+                <span class="text-xs font-bold text-white">أحمر</span>
+                <span class="color-mark hidden mt-1 text-[10px] font-extrabold text-[#ECC158]">✓ مختار</span>
+              </button>
+
+              <button type="button" data-color="أبيض لؤلؤي" class="option-card color-btn is-active flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#3B262C] bg-[#26191D] hover:border-[#D4A437] cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#F8F7F4] border border-stone-300 mb-1.5"></span>
+                <span class="text-xs font-bold text-white">أبيض لؤلؤي</span>
+                <span class="color-mark mt-1 text-[10px] font-extrabold text-[#ECC158]">✓ مختار</span>
+              </button>
+
+              <button type="button" data-color="ذهبي" class="option-card color-btn is-active flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#3B262C] bg-[#26191D] hover:border-[#D4A437] cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#D4A437] border border-amber-200 mb-1.5"></span>
+                <span class="text-xs font-bold text-white">ذهبي</span>
+                <span class="color-mark mt-1 text-[10px] font-extrabold text-[#ECC158]">✓ مختار</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 6. طريقة الدفع وتأكيد الحجز عبر واتساب -->
+          <section id="step-6" aria-labelledby="heading-6" class="space-y-4">
+            <div class="flex items-center gap-2.5 border-b border-[#3B262C] pb-2.5">
+              <span class="w-7 h-7 rounded-full bg-[#D4A437] text-[#170D10] text-xs font-extrabold flex items-center justify-center shrink-0">6</span>
+              <h3 id="heading-6" class="text-sm sm:text-base font-extrabold text-white">
+                طريقة الدفع وتأكيد الحجز
+              </h3>
+            </div>
+
+            <div class="space-y-2.5" id="payment-options">
+              <label class="payment-item is-active flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] cursor-pointer transition">
+                <div class="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="زين كاش / محفظة إلكترونية (عربون تأكيد)"
+                    checked
+                    class="w-4 h-4 accent-[#D4A437]"
+                  />
+                  <span class="text-xs sm:text-sm font-bold text-white">
+                    زين كاش / محفظة إلكترونية (عربون تأكيد)
+                  </span>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950 border border-purple-700 text-amber-300 text-[11px] font-extrabold">
+                  ZAIN CASH
+                </span>
+              </label>
+
+              <label class="payment-item flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] cursor-pointer transition">
+                <div class="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="الدفع عند الحضور (كاش في المطعم)"
+                    class="w-4 h-4 accent-[#D4A437]"
+                  />
+                  <span class="text-xs sm:text-sm font-bold text-white">
+                    الدفع عند الحضور (كاش في المطعم)
+                  </span>
+                </div>
+                <span class="text-emerald-300 font-bold text-xs bg-emerald-950/70 border border-emerald-700/60 px-2.5 py-1 rounded-md">
+                  كاش 💵
+                </span>
+              </label>
+
+              <label class="payment-item flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#3B262C] bg-[#26191D] cursor-pointer transition">
+                <div class="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="تحويل سريع / ماستر كارد"
+                    class="w-4 h-4 accent-[#D4A437]"
+                  />
+                  <span class="text-xs sm:text-sm font-bold text-white">
+                    تحويل سريع / ماستر كارد
+                  </span>
+                </div>
+                <span class="flex items-center gap-1" aria-hidden="true">
+                  <span class="w-4 h-4 rounded-full bg-red-600 inline-block"></span>
+                  <span class="w-4 h-4 rounded-full bg-amber-500 -mr-2 inline-block opacity-90"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- رقم واتساب الاستلام الافتراضي (9647732616940) -->
+            <div class="bg-[#160E11] border border-[#3B262C] rounded-xl p-3.5 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="whatsappPhone" class="text-xs sm:text-sm font-extrabold text-[#ECC158]">
+                  رقم واتساب المطعم لاستلام الحجز
+                </label>
+                <span class="text-[11px] font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 px-2.5 py-0.5 rounded-full">
+                  9647732616940
+                </span>
+              </div>
+              <input
+                type="tel"
+                id="whatsappPhone"
+                dir="ltr"
+                value="9647732616940"
+                class="w-full rounded-xl border border-[#3B262C] bg-[#1D1316] px-3.5 py-2 text-sm font-bold text-white text-left focus:outline-none focus:border-[#D4A437] focus:ring-2 focus:ring-[#D4A437]/25 transition"
+              />
+            </div>
+          </section>
+        </form>
+      </div>
+
+      <!-- العمود الأيسر: الملخص الفوري ومعاينة الرسالة وزر الواتساب -->
+      <aside aria-label="ملخص الحجز" class="lg:col-span-4 bg-[#1D1316] rounded-2xl border border-[#3B262C] shadow-xl p-5 sm:p-6 lg:sticky lg:top-24 space-y-5">
+        <div class="border-b border-[#3B262C] pb-3 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">
+            ملخص الحجز الفوري
+          </h2>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#D4A437]/20 text-[#ECC158] border border-[#D4A437]/40">
+            مباشر
+          </span>
+        </div>
+
+        <dl class="space-y-3 text-xs sm:text-sm">
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#2F1E24]">
+            <dt class="text-[#C8B8B2] font-semibold">الاسم والهاتف:</dt>
+            <dd id="summary-client" class="text-white font-bold text-left" dir="auto">أحمد محمد • 07700000000</dd>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#2F1E24]">
+            <dt class="text-[#C8B8B2] font-semibold">نوع المناسبة:</dt>
+            <dd id="summary-occasion" class="text-[#ECC158] font-extrabold text-left">عيد ميلاد 🎂</dd>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#2F1E24]">
+            <dt class="text-[#C8B8B2] font-semibold">الموعد:</dt>
+            <dd id="summary-datetime" class="text-white font-bold text-left">الجمعة، ٢٥ كانون الأول • 06:00 مساءً</dd>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#2F1E24]">
+            <dt class="text-[#C8B8B2] font-semibold">عدد المدعوين:</dt>
+            <dd id="summary-guests" class="text-white font-bold text-left">١٠ أشخاص (موصى به)</dd>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#2F1E24]">
+            <dt class="text-[#C8B8B2] font-semibold">مكان الحفل:</dt>
+            <dd id="summary-venue" class="text-white font-bold text-left">غرفة VIP</dd>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#2F1E24]">
+            <dt class="text-[#C8B8B2] font-semibold">ألوان النفاخات:</dt>
+            <dd id="summary-colors" class="text-white font-bold text-left">ذهبي + أبيض لؤلؤي</dd>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#2F1E24]">
+            <dt class="text-[#C8B8B2] font-semibold">طريقة الدفع:</dt>
+            <dd id="summary-payment" class="text-white font-bold text-left">زين كاش / محفظة إلكترونية (عربون تأكيد)</dd>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <dt class="text-[#C8B8B2] font-bold">العربون التقديري:</dt>
+            <dd id="summary-deposit" class="text-white font-extrabold">١٥,٠٠٠ د.ع</dd>
+          </div>
+
+          <div class="bg-[#28181D] border border-[#D4A437]/40 rounded-xl p-3 flex items-center justify-between gap-2">
+            <dt class="text-[#E6D7D0] font-extrabold text-sm">الإجمالي المقدر:</dt>
+            <dd id="summary-total" class="text-[#ECC158] font-extrabold text-lg sm:text-xl">٦٠,٠٠٠ د.ع</dd>
+          </div>
+        </dl>
+
+        <!-- معاينة رسالة الواتساب -->
+        <div class="bg-[#160E11] border border-[#3B262C] rounded-xl p-3 space-y-1.5">
+          <div class="text-xs font-extrabold text-[#ECC158]">معاينة رسالة الواتساب:</div>
+          <pre id="message-preview" class="whitespace-pre-wrap font-sans text-[11px] leading-relaxed text-[#E6D7D0] bg-[#1D1316] border border-[#2F1E24] rounded-lg p-2.5 max-h-40 overflow-y-auto"></pre>
+        </div>
+
+        <!-- زر تأكيد الحجز وإرسال للواتساب -->
+        <button
+          type="button"
+          id="confirm-whatsapp-btn"
+          class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-l from-[#ECC158] to-[#D4A437] hover:from-[#D4A437] hover:to-[#B88922] text-[#180D10] font-extrabold text-sm sm:text-base shadow-lg active:scale-[0.99] transition cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>🎉</span>
+          <span>تأكيد الحجز وإرسال للواتساب</span>
+        </button>
+
+        <!-- رابط واتساب المباشر وزر النسخ -->
+        <div class="bg-[#160E11] border border-[#3B262C] rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#C8B8B2]">رابط واتساب المباشر:</span>
+            <button
+              type="button"
+              id="copy-wa-btn"
+              class="text-[11px] font-extrabold bg-[#26191D] hover:bg-[#342228] text-[#ECC158] border border-[#3B262C] px-2.5 py-1 rounded-lg transition cursor-pointer"
+            >
+              نسخ الرابط
+            </button>
+          </div>
+          <a
+            id="wa-direct-link"
+            href="https://wa.me/9647732616940"
+            target="_blank"
+            rel="noopener noreferrer"
+            dir="ltr"
+            class="block text-[11px] font-semibold text-[#ECC158] underline break-all bg-[#1D1316] border border-[#2F1E24] rounded-lg p-2 hover:text-amber-200"
+          >
+            https://wa.me/9647732616940
+          </a>
+          <p id="copy-status" class="hidden text-[11px] font-bold text-emerald-300"></p>
+        </div>
+
+        <!-- رسالة التأكيد داخل الصفحة -->
+        <div
+          id="booking-alert"
+          role="status"
+          aria-live="polite"
+          class="hidden rounded-xl border border-emerald-600/60 bg-emerald-950/70 text-emerald-100 p-3.5 text-xs font-bold leading-relaxed"
+        ></div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="bg-[#190F12] border-t border-[#3B262C] py-5 px-4 text-center text-xs font-semibold text-[#C8B8B2]">
+    Pizza Pizza — نظام حجز المناسبات وأعياد الميلاد
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // تحويل الأرقام إلى أرقام عربية شرقية للعرض الواضح
+      function toArabicDigits(val) {
+        const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return String(val).replace(/\d/g, (digit) => arabicNums[Number(digit)]);
+      }
+
+      // تنسيق العملة بالدينار العراقي
+      function formatIQD(amount) {
+        const safe = Number(amount) || 0;
+        return `${toArabicDigits(safe.toLocaleString('en-US'))} د.ع`;
+      }
+
+      // تنسيق التاريخ بالعربية
+      function formatArabicDate(isoDate) {
+        if (!isoDate) return 'الجمعة، ٢٥ كانون الأول';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(dateObj.getTime())) return isoDate;
+
+        const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const months = [
+          'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
+          'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'
+        ];
+        return `${days[dateObj.getDay()]}، ${toArabicDigits(dateObj.getDate())} ${months[dateObj.getMonth()]}`;
+      }
+
+      // استخراج الأرقام فقط لرقم الواتساب
+      function sanitizePhone(raw) {
+        return String(raw || '').replace(/\D/g, '');
+      }
+
+      // حالة الحجز
+      const state = {
+        fullName: 'أحمد محمد',
+        phoneNumber: '07700000000',
+        startTime: '06:00 مساءً',
+        eventDate: '2026-12-25',
+        occasion: 'عيد ميلاد',
+        occasionIcon: '🎂',
+        guests: 10,
+        guestsLabel: '١٠ أشخاص (موصى به)',
+        basePrice: 60000,
+        venue: 'غرفة VIP',
+        venueExtra: 0,
+        deposit: 15000,
+        colors: ['أبيض لؤلؤي', 'ذهبي'],
+        payment: 'زين كاش / محفظة إلكترونية (عربون تأكيد)',
+        whatsappNumber: '9647732616940',
+      };
+
+      // مراجع عناصر النموذج
+      const fullNameInput = document.getElementById('fullName');
+      const phoneInput = document.getElementById('phoneNumber');
+      const startTimeSelect = document.getElementById('startTime');
+      const eventDateInput = document.getElementById('eventDate');
+      const whatsappPhoneInput = document.getElementById('whatsappPhone');
+
+      const occasionBtns = Array.from(document.querySelectorAll('.occasion-btn'));
+      const occasionBadge = document.getElementById('occasion-label-badge');
+
+      const guestBtns = Array.from(document.querySelectorAll('.guest-btn'));
+      const venueBtns = Array.from(document.querySelectorAll('.venue-btn'));
+
+      const colorBtns = Array.from(document.querySelectorAll('.color-btn'));
+      const colorsBadge = document.getElementById('colors-badge');
+
+      const paymentRadios = Array.from(document.querySelectorAll('input[name="paymentMethod"]'));
+      const paymentItems = Array.from(document.querySelectorAll('.payment-item'));
+
+      // مراجع الملخص والمعاينة والإرسال
+      const summaryClient = document.getElementById('summary-client');
+      const summaryOccasion = document.getElementById('summary-occasion');
+      const summaryDatetime = document.getElementById('summary-datetime');
+      const summaryGuests = document.getElementById('summary-guests');
+      const summaryVenue = document.getElementById('summary-venue');
+      const summaryColors = document.getElementById('summary-colors');
+      const summaryPayment = document.getElementById('summary-payment');
+      const summaryDeposit = document.getElementById('summary-deposit');
+      const summaryTotal = document.getElementById('summary-total');
+
+      const messagePreview = document.getElementById('message-preview');
+      const confirmBtn = document.getElementById('confirm-whatsapp-btn');
+      const waDirectLink = document.getElementById('wa-direct-link');
+      const copyWaBtn = document.getElementById('copy-wa-btn');
+      const copyStatus = document.getElementById('copy-status');
+      const bookingAlert = document.getElementById('booking-alert');
+
+      function getTotalPrice() {
+        return Number(state.basePrice) + Number(state.venueExtra);
+      }
+
+      function buildWhatsAppText() {
+        return [
+          `🎉 *حجز مناسبة جديد — Pizza Pizza*`,
+          `━━━━━━━━━━━━━━━━━━━━`,
+          `🎊 *نوع المناسبة:* ${state.occasion} ${state.occasionIcon}`,
+          `👤 *الاسم:* ${state.fullName.trim() || 'غير محدد'}`,
+          `📞 *رقم الهاتف:* ${state.phoneNumber.trim() || 'غير محدد'}`,
+          `📅 *التاريخ:* ${formatArabicDate(state.eventDate)}`,
+          `⏰ *وقت البدء:* ${state.startTime}`,
+          `👥 *عدد المدعوين:* ${state.guestsLabel}`,
+          `📍 *المكان:* ${state.venue}`,
+          `🎈 *ألوان النفاخات:* ${state.colors.join(' + ')}`,
+          `💳 *طريقة الدفع:* ${state.payment}`,
+          `💰 *العربون التقديري:* ${formatIQD(state.deposit)}`,
+          `🧾 *الإجمالي المقدر:* ${formatIQD(getTotalPrice())}`,
+        ].join('\n');
+      }
+
+      function buildWaUrl(phoneClean, text) {
+        return `https://wa.me/${phoneClean}?text=${encodeURIComponent(text)}`;
+      }
+
+      function syncOccasionUI() {
+        occasionBtns.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.occasion === state.occasion);
+        });
+        if (occasionBadge) {
+          occasionBadge.textContent = `${state.occasion} ${state.occasionIcon}`;
+        }
+      }
+
+      function syncColorsUI() {
+        colorBtns.forEach((btn) => {
+          const isChosen = state.colors.includes(btn.dataset.color);
+          btn.classList.toggle('is-active', isChosen);
+          const mark = btn.querySelector('.color-mark');
+          if (mark) {
+            mark.classList.toggle('hidden', !isChosen);
+          }
+        });
+        if (colorsBadge) {
+          colorsBadge.textContent = `اللونان: ${state.colors.join(' + ')}`;
+        }
+      }
+
+      function refreshUI() {
+        syncOccasionUI();
+        syncColorsUI();
+
+        const nameText = state.fullName.trim() || 'ضيفنا';
+        const phoneText = state.phoneNumber.trim() || '-';
+
+        summaryClient.textContent = `${nameText} • ${phoneText}`;
+        summaryOccasion.textContent = `${state.occasion} ${state.occasionIcon}`;
+        summaryDatetime.textContent = `${formatArabicDate(state.eventDate)} • ${state.startTime}`;
+        summaryGuests.textContent = state.guestsLabel;
+        summaryVenue.textContent = state.venue;
+        summaryColors.textContent = state.colors.join(' + ');
+        summaryPayment.textContent = state.payment;
+        summaryDeposit.textContent = formatIQD(state.deposit);
+        summaryTotal.textContent = formatIQD(getTotalPrice());
+
+        const msgText = buildWhatsAppText();
+        messagePreview.textContent = msgText;
+
+        const cleanTarget = sanitizePhone(state.whatsappNumber) || '9647732616940';
+        const fullUrl = buildWaUrl(cleanTarget, msgText);
+        waDirectLink.href = fullUrl;
+        waDirectLink.textContent = fullUrl;
+      }
+
+      // أحداث الحقول الأساسية ورقم الواتساب
+      fullNameInput.addEventListener('input', (e) => {
+        state.fullName = e.target.value;
+        refreshUI();
+      });
+
+      phoneInput.addEventListener('input', (e) => {
+        state.phoneNumber = e.target.value;
+        refreshUI();
+      });
+
+      startTimeSelect.addEventListener('change', (e) => {
+        state.startTime = e.target.value;
+        refreshUI();
+      });
+
+      eventDateInput.addEventListener('change', (e) => {
+        state.eventDate = e.target.value;
+        refreshUI();
+      });
+
+      whatsappPhoneInput.addEventListener('input', (e) => {
+        state.whatsappNumber = e.target.value;
+        refreshUI();
+      });
+
+      // أحداث القسم 2: نوع المناسبة
+      occasionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.occasion = btn.dataset.occasion;
+          state.occasionIcon = btn.dataset.icon || '🎉';
+          refreshUI();
+        });
+      });
+
+      // أحداث القسم 3: عدد المدعوين
+      guestBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          guestBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.guests = Number(btn.dataset.guests);
+          state.guestsLabel = btn.dataset.label;
+          state.basePrice = Number(btn.dataset.price);
+          state.deposit = Number(btn.dataset.deposit);
+          refreshUI();
+        });
+      });
+
+      // أحداث القسم 4: مكان الحفل (غرفة VIP أو الحديقة الخارجية +5,000 د.ع)
+      venueBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          venueBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.venue = btn.dataset.venue;
+          state.venueExtra = Number(btn.dataset.venueExtra) || 0;
+          refreshUI();
+        });
+      });
+
+      // أحداث القسم 5: اختيار لونين للنفاخات
+      colorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = btn.dataset.color;
+          const idx = state.colors.indexOf(picked);
+
+          if (idx > -1) {
+            if (state.colors.length > 2) {
+              state.colors.splice(idx, 1);
+            } else {
+              colorsBadge.textContent = 'اختر لوناً آخر لتبديل أحد اللونين المختارين';
+              return;
+            }
+          } else {
+            if (state.colors.length >= 2) {
+              state.colors.shift();
+            }
+            state.colors.push(picked);
+          }
+
+          refreshUI();
+        });
+      });
+
+      // أحداث القسم 6: طريقة الدفع
+      paymentRadios.forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          state.payment = e.target.value;
+          paymentItems.forEach((item) => {
+            const inp = item.querySelector('input[type="radio"]');
+            item.classList.toggle('is-active', Boolean(inp && inp.checked));
+          });
+          refreshUI();
+        });
+      });
+
+      // زر تأكيد الحجز وإرسال للواتساب
+      confirmBtn.addEventListener('click', () => {
+        const cleanName = fullNameInput.value.trim();
+        const cleanClientPhone = phoneInput.value.replace(/\D/g, '');
+        const cleanReceiver = sanitizePhone(whatsappPhoneInput.value);
+
+        copyStatus.classList.add('hidden');
+
+        if (!cleanName || cleanClientPhone.length < 7) {
+          bookingAlert.classList.remove('hidden', 'border-emerald-600/60', 'bg-emerald-950/70', 'text-emerald-100');
+          bookingAlert.classList.add('border-red-600/60', 'bg-red-950/70', 'text-red-100');
+          bookingAlert.textContent = 'يرجى إدخال الاسم الكامل ورقم هاتف صحيح قبل تأكيد الحجز.';
+          return;
+        }
+
+        if (cleanReceiver.length < 8) {
+          bookingAlert.classList.remove('hidden', 'border-emerald-600/60', 'bg-emerald-950/70', 'text-emerald-100');
+          bookingAlert.classList.add('border-red-600/60', 'bg-red-950/70', 'text-red-100');
+          bookingAlert.textContent = 'يرجى إدخال رقم واتساب صحيح للمطعم متضمناً رمز الدولة.';
+          return;
+        }
+
+        const msg = buildWhatsAppText();
+        const url = buildWaUrl(cleanReceiver, msg);
+        waDirectLink.href = url;
+        waDirectLink.textContent = url;
+
+        bookingAlert.classList.remove('hidden', 'border-red-600/60', 'bg-red-950/70', 'text-red-100');
+        bookingAlert.classList.add('border-emerald-600/60', 'bg-emerald-950/70', 'text-emerald-100');
+        bookingAlert.textContent = `تم تجهيز رسالة الحجز للرقم ${cleanReceiver}. إذا لم يُفتح واتساب تلقائياً، يمكنك الضغط على الرابط المباشر أو نسخ الرابط بالأعلى.`;
+
+        try {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          // الرابط المباشر متاح دائماً
+        }
+      });
+
+      // نسخ رابط الواتساب المباشر
+      copyWaBtn.addEventListener('click', () => {
+        const cleanReceiver = sanitizePhone(whatsappPhoneInput.value) || '9647732616940';
+        const linkToCopy = buildWaUrl(cleanReceiver, buildWhatsAppText());
+
+        try {
+          const helper = document.createElement('textarea');
+          helper.value = linkToCopy;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(helper);
+
+          copyStatus.textContent = copied ? 'تم نسخ رابط الواتساب بنجاح.' : 'تعذر النسخ تلقائياً، يمكنك الضغط على الرابط مباشرة.';
+          copyStatus.classList.remove('hidden', 'text-red-300');
+          copyStatus.classList.add('text-emerald-300');
+        } catch (err) {
+          copyStatus.textContent = 'تعذر النسخ تلقائياً، يمكنك الضغط على الرابط مباشرة.';
+          copyStatus.classList.remove('hidden', 'text-emerald-300');
+          copyStatus.classList.add('text-red-300');
+        }
+      });
+
+      // تهيئة العرض الأولي
+      refreshUI();
+    })();
+  </script>
+</body>
+</html>
